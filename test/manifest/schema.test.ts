@@ -1477,6 +1477,34 @@ describe('codeStorage', () => {
     ).toEqual([]);
   });
 
+  it.each(['appendCommit', 'startWorkflow'] as const)(
+    'needs code:write for %s',
+    operation => {
+      const codeStorage = codeStorageContribution({
+        supports: [...CODE_STORAGE_REQUIRED_OPERATIONS, operation],
+      });
+
+      expect(issues(codeStorageManifest(codeStorage)).join()).toContain(
+        'code:write',
+      );
+      expect(issues(codeStorageManifest(codeStorage, ['code:write']))).toEqual(
+        [],
+      );
+    },
+  );
+
+  it('lets a read-only extension identify a run and describe its setup', () => {
+    const codeStorage = codeStorageContribution({
+      supports: [
+        ...CODE_STORAGE_REQUIRED_OPERATIONS,
+        'identifyWorkflowRun',
+        'workflowSetup',
+      ],
+    });
+
+    expect(issues(codeStorageManifest(codeStorage))).toEqual([]);
+  });
+
   it('types the code storage contribution', () => {
     const codeStorage = codeStorageContribution();
     const manifest: ExtensionManifest = {

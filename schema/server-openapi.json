@@ -4068,6 +4068,110 @@
         }
       }
     },
+    "/tappify/code-storage/appendCommit": {
+      "post": {
+        "operationId": "codeStorageAppendCommit",
+        "tags": ["Code storage"],
+        "summary": "Append commit",
+        "description": "Adds one commit to a branch under `tappify/`; `conflict` when its head is not `expectedSha`.",
+        "security": [
+          {
+            "installToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/EventId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/CallBody"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "input": {
+                        "type": "object",
+                        "properties": {
+                          "branch": {
+                            "type": "string"
+                          },
+                          "expectedSha": {
+                            "type": "string"
+                          },
+                          "files": {
+                            "type": "array",
+                            "items": {
+                              "$ref": "#/components/schemas/CodeStorageFileChange"
+                            }
+                          },
+                          "message": {
+                            "type": "string"
+                          },
+                          "installation": {
+                            "$ref": "#/components/schemas/CodeStorageInstallation"
+                          },
+                          "repository": {
+                            "$ref": "#/components/schemas/CodeStorageRepository"
+                          }
+                        },
+                        "required": [
+                          "branch",
+                          "expectedSha",
+                          "files",
+                          "installation",
+                          "message",
+                          "repository"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer, as JSON.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "commitSha": {
+                      "type": "string"
+                    }
+                  },
+                  "required": ["commitSha"]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "default": {
+            "$ref": "#/components/responses/Failure"
+          }
+        }
+      }
+    },
     "/tappify/code-storage/createRef": {
       "post": {
         "operationId": "codeStorageCreateRef",
@@ -5527,6 +5631,308 @@
                     }
                   },
                   "required": ["expiresAt", "token", "username"]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "default": {
+            "$ref": "#/components/responses/Failure"
+          }
+        }
+      }
+    },
+    "/tappify/code-storage/startWorkflow": {
+      "post": {
+        "operationId": "codeStorageStartWorkflow",
+        "tags": ["Code storage"],
+        "summary": "Start workflow",
+        "description": "Starts the customer's workflow on the default branch.",
+        "security": [
+          {
+            "installToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/EventId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/CallBody"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "input": {
+                        "type": "object",
+                        "properties": {
+                          "event": {
+                            "type": "string"
+                          },
+                          "payload": {
+                            "type": "object",
+                            "properties": {
+                              "fixId": {
+                                "type": "string"
+                              }
+                            },
+                            "required": ["fixId"]
+                          },
+                          "installation": {
+                            "$ref": "#/components/schemas/CodeStorageInstallation"
+                          },
+                          "repository": {
+                            "$ref": "#/components/schemas/CodeStorageRepository"
+                          }
+                        },
+                        "required": [
+                          "event",
+                          "installation",
+                          "payload",
+                          "repository"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer, as JSON.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CodeStorageDone"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "default": {
+            "$ref": "#/components/responses/Failure"
+          }
+        }
+      }
+    },
+    "/tappify/code-storage/identifyWorkflowRun": {
+      "post": {
+        "operationId": "codeStorageIdentifyWorkflowRun",
+        "tags": ["Code storage"],
+        "summary": "Identify workflow run",
+        "description": "The run a workflow's identity token was issued to, or `null` when the token does not verify for `audience`. Keep the token out of logs and errors.",
+        "security": [
+          {
+            "installToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/EventId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/CallBody"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "input": {
+                        "type": "object",
+                        "properties": {
+                          "token": {
+                            "type": "string"
+                          },
+                          "audience": {
+                            "type": "string"
+                          },
+                          "installation": {
+                            "$ref": "#/components/schemas/CodeStorageInstallation"
+                          }
+                        },
+                        "required": ["audience", "installation", "token"]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer, as JSON.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "run": {
+                      "anyOf": [
+                        {
+                          "$ref": "#/components/schemas/CodeStorageWorkflowRun"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": ["run"]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "default": {
+            "$ref": "#/components/responses/Failure"
+          }
+        }
+      }
+    },
+    "/tappify/code-storage/workflowSetup": {
+      "post": {
+        "operationId": "codeStorageWorkflowSetup",
+        "tags": ["Code storage"],
+        "summary": "Workflow setup",
+        "description": "The files and secret a customer adds so their workflow can run an agent.",
+        "security": [
+          {
+            "installToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/EventId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/CallBody"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "input": {
+                        "type": "object",
+                        "properties": {
+                          "defaultBranch": {
+                            "type": "string"
+                          },
+                          "agent": {
+                            "type": "string"
+                          },
+                          "secretName": {
+                            "type": "string"
+                          },
+                          "runner": {
+                            "type": "string",
+                            "enum": ["linux", "macos"]
+                          },
+                          "checkScript": {
+                            "type": "string"
+                          },
+                          "installation": {
+                            "$ref": "#/components/schemas/CodeStorageInstallation"
+                          },
+                          "repository": {
+                            "$ref": "#/components/schemas/CodeStorageRepository"
+                          }
+                        },
+                        "required": [
+                          "agent",
+                          "checkScript",
+                          "defaultBranch",
+                          "installation",
+                          "repository",
+                          "runner",
+                          "secretName"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer, as JSON.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "files": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/CodeStorageWorkflowFile"
+                      }
+                    },
+                    "secretCommand": {
+                      "type": "string",
+                      "description": "The command that saves the secret."
+                    },
+                    "secretsUrl": {
+                      "type": "string",
+                      "description": "Where the secret is saved by hand."
+                    }
+                  },
+                  "required": ["files", "secretCommand", "secretsUrl"]
                 }
               }
             }
@@ -8918,6 +9324,63 @@
           }
         ],
         "description": "The repository a creation made, or why it made none."
+      },
+      "CodeStorageWorkflowRun": {
+        "type": "object",
+        "properties": {
+          "repositoryId": {
+            "type": "string",
+            "description": "The provider's own repository id as a string."
+          },
+          "runId": {
+            "type": "string"
+          },
+          "runUrl": {
+            "type": "string"
+          },
+          "event": {
+            "type": "string",
+            "description": "The event that started the run, such as `repository_dispatch`."
+          },
+          "ref": {
+            "type": "string",
+            "description": "The full ref the run is on, such as `refs/heads/main`."
+          },
+          "workflowPath": {
+            "type": "string",
+            "description": "The workflow file in the customer's repository."
+          },
+          "calledWorkflow": {
+            "type": ["string", "null"],
+            "description": "The shared workflow the job runs, with its ref, or `null` when it runs none."
+          }
+        },
+        "required": [
+          "repositoryId",
+          "runId",
+          "runUrl",
+          "event",
+          "ref",
+          "workflowPath",
+          "calledWorkflow"
+        ],
+        "description": "A workflow run, as the code host's signed identity token names it."
+      },
+      "CodeStorageWorkflowFile": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "createUrl": {
+            "type": "string"
+          }
+        },
+        "required": ["path", "content", "createUrl"],
+        "description": "One file a customer adds to their repository, and a link that opens it filled in."
       },
       "ChatConnectRequest": {
         "type": "object",

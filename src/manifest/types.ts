@@ -2,6 +2,7 @@ import type {
   AdsChangeKind,
   AdsLevel,
   AdsSharedMetric,
+  BotKind,
   ChatDestinationMode,
   CodeStorageEventKind,
   CodeStorageOperation,
@@ -316,6 +317,25 @@ export interface CodeStorageContribution {
   events: CodeStorageEventKind[];
 }
 
+/** How a code host workflow runs the bot's coding agent. */
+export interface BotCodeFix {
+  /** The agent the workflow runs, such as `claude`. */
+  agent: string;
+  /** The code host secret that holds the customer's own credential. Tappify never reads it. */
+  secretName: string;
+  /** The command a customer runs to get that credential. */
+  tokenCommand: string;
+}
+
+/** Someone a person can tag in feedback. */
+export interface BotContribution {
+  /** The name people tag and see on its replies. */
+  name: string;
+  /** What a tag starts: `code_fix` changes the code and opens a pull request. */
+  kind: BotKind;
+  codeFix: BotCodeFix;
+}
+
 /** How an owner connects an account on your own server; the extension is installed only once they have. */
 export interface ServerConnect {
   /** Tappify sends the owner to your server, which runs the provider's sign-in or app install and returns the owner. */
@@ -424,6 +444,8 @@ export interface ExtensionManifest {
     chat?: ChatContribution;
     /** The code storage provider this extension connects. Needs the `code:read` scope. */
     codeStorage?: CodeStorageContribution;
+    /** Someone people can tag in feedback. Only Tappify's own extensions can add one. Needs the `review.threads:read` scope. */
+    bot?: BotContribution;
   };
   server?: {
     baseUrl: string;

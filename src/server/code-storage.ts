@@ -145,6 +145,29 @@ export interface CodeStorageCheckState {
   detailsUrl: string;
 }
 
+/** A workflow run, as the code host's signed identity token names it. */
+export interface CodeStorageWorkflowRun {
+  /** The provider's own repository id as a string. */
+  repositoryId: string;
+  runId: string;
+  runUrl: string;
+  /** The event that started the run, such as `repository_dispatch`. */
+  event: string;
+  /** The full ref the run is on, such as `refs/heads/main`. */
+  ref: string;
+  /** The workflow file in the customer's repository. */
+  workflowPath: string;
+  /** The shared workflow the job runs, with its ref, or `null` when it runs none. */
+  calledWorkflow: string | null;
+}
+
+/** One file a customer adds to their repository, and a link that opens it filled in. */
+export interface CodeStorageWorkflowFile {
+  path: string;
+  content: string;
+  createUrl: string;
+}
+
 /** A git username and a short-lived token for one clone or push. */
 export interface CodeStorageCloneAuth {
   username: string;
@@ -309,6 +332,16 @@ export interface CodeStorageOperationMap {
     }>;
     output: { commitSha: string };
   };
+  /** Adds one commit to a branch under `tappify/`; `conflict` when its head is not `expectedSha`. */
+  appendCommit: {
+    input: Repository<{
+      branch: string;
+      expectedSha: string;
+      files: CodeStorageFileChange[];
+      message: string;
+    }>;
+    output: { commitSha: string };
+  };
   /** Creates a branch or tag ref; `created: false` when it already exists. */
   createRef: {
     input: Repository<{ ref: string; sha: string }>;
@@ -417,6 +450,36 @@ export interface CodeStorageOperationMap {
   pushCredential: {
     input: Repository;
     output: CodeStorageCloneAuth & { expiresAt: string };
+  };
+  /** Starts the customer's workflow on the default branch. */
+  startWorkflow: {
+    input: Repository<{ event: string; payload: { fixId: string } }>;
+    output: CodeStorageDone;
+  };
+  /**
+   * The run a workflow's identity token was issued to, or `null` when the
+   * token does not verify for `audience`. Keep the token out of logs and errors.
+   */
+  identifyWorkflowRun: {
+    input: Account<{ token: string; audience: string }>;
+    output: { run: CodeStorageWorkflowRun | null };
+  };
+  /** The files and secret a customer adds so their workflow can run an agent. */
+  workflowSetup: {
+    input: Repository<{
+      defaultBranch: string;
+      agent: string;
+      secretName: string;
+      runner: 'linux' | 'macos';
+      checkScript: string;
+    }>;
+    output: {
+      files: CodeStorageWorkflowFile[];
+      /** The command that saves the secret. */
+      secretCommand: string;
+      /** Where the secret is saved by hand. */
+      secretsUrl: string;
+    };
   };
 }
 

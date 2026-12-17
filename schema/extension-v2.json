@@ -1959,7 +1959,7 @@
             },
             "supports": {
               "minItems": 1,
-              "maxItems": 41,
+              "maxItems": 45,
               "type": "array",
               "items": {
                 "type": "string",
@@ -2004,7 +2004,11 @@
                   "credential",
                   "creation",
                   "createRepository",
-                  "pushCredential"
+                  "pushCredential",
+                  "appendCommit",
+                  "startWorkflow",
+                  "identifyWorkflowRun",
+                  "workflowSetup"
                 ]
               },
               "description": "What your server answers, one `POST /tappify/code-storage/<operation>` route each. Every read builds need is required; writes, pull requests, checks, code search, archives, repository creation and extra credentials are optional. An operation that changes a repository needs the `code:write` scope."
@@ -2028,6 +2032,48 @@
           "required": ["host", "supports", "events"],
           "additionalProperties": false,
           "description": "The code storage provider this extension connects: where repositories live, which operations your server answers and which repository events it posts. Needs the `code:read` scope, `code:write` for writes and `code:events` for events."
+        },
+        "bot": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string",
+              "maxLength": 40,
+              "pattern": "^[^\\s[\\]()](?:[^\\r\\n[\\]()]*[^\\s[\\]()])?$",
+              "description": "The name people tag and see on its replies."
+            },
+            "kind": {
+              "type": "string",
+              "enum": ["code_fix"],
+              "description": "What a tag starts. `code_fix` changes the code in the customer's own code host workflow and opens a pull request."
+            },
+            "codeFix": {
+              "type": "object",
+              "properties": {
+                "agent": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]{0,39}$",
+                  "description": "The agent the workflow runs, such as \"claude\"."
+                },
+                "secretName": {
+                  "type": "string",
+                  "pattern": "^[A-Z][A-Z0-9_]{0,99}$",
+                  "description": "The code host secret that holds the customer's own credential. Tappify never reads it."
+                },
+                "tokenCommand": {
+                  "type": "string",
+                  "pattern": "^[^\\r\\n]{1,200}$",
+                  "description": "The command a customer runs to get that credential."
+                }
+              },
+              "required": ["agent", "secretName", "tokenCommand"],
+              "additionalProperties": false,
+              "description": "How the workflow runs the coding agent."
+            }
+          },
+          "required": ["name", "kind", "codeFix"],
+          "additionalProperties": false,
+          "description": "Someone people can tag in feedback. Only Tappify's own extensions can add one. Needs the `review.threads:read` scope."
         }
       },
       "additionalProperties": false,

@@ -4,6 +4,7 @@ import {
   ADS_LEVELS,
   ADS_LEVEL_CHANGES,
   ADS_SHARED_METRICS,
+  BOT_KINDS,
   CATEGORIES,
   CHARTS,
   CHAT_DESTINATION_MODES,
@@ -1299,6 +1300,46 @@ const codeStorageContribution = z
     }
   });
 
+const botContribution = z
+  .object({
+    name: z
+      .string()
+      .max(40)
+      .regex(
+        /^[^\s[\]()](?:[^\r\n[\]()]*[^\s[\]()])?$/,
+        'Give the name on one line, without brackets or spaces around it.',
+      )
+      .describe('The name people tag and see on its replies.'),
+    kind: z
+      .enum(BOT_KINDS)
+      .describe(
+        "What a tag starts. `code_fix` changes the code in the customer's own code host workflow and opens a pull request.",
+      ),
+    codeFix: z
+      .object({
+        agent: z
+          .string()
+          .regex(/^[a-z][a-z0-9-]{0,39}$/)
+          .describe('The agent the workflow runs, such as "claude".'),
+        secretName: z
+          .string()
+          .regex(
+            /^[A-Z][A-Z0-9_]{0,99}$/,
+            'A secret name is capital letters, digits and underscores, starting with a letter.',
+          )
+          .describe(
+            "The code host secret that holds the customer's own credential. Tappify never reads it.",
+          ),
+        tokenCommand: z
+          .string()
+          .regex(/^[^\r\n]{1,200}$/, 'Give the command on one line.')
+          .describe('The command a customer runs to get that credential.'),
+      })
+      .strict()
+      .describe('How the workflow runs the coding agent.'),
+  })
+  .strict();
+
 const chatContribution = z
   .object({
     auth: z
@@ -1555,6 +1596,11 @@ const manifestObject = z
         codeStorage: codeStorageContribution
           .describe(
             'The code storage provider this extension connects: where repositories live, which operations your server answers and which repository events it posts. Needs the `code:read` scope, `code:write` for writes and `code:events` for events.',
+          )
+          .optional(),
+        bot: botContribution
+          .describe(
+            "Someone people can tag in feedback. Only Tappify's own extensions can add one. Needs the `review.threads:read` scope.",
           )
           .optional(),
       })
@@ -2079,6 +2125,14 @@ export const manifestSchema = manifestObject.superRefine((manifest, ctx) => {
           'Code storage needs an account to read. Set server.connect to the path where an owner connects one.',
       });
     }
+  }
+
+  if (contributes.bot) {
+    requireScope(
+      'review.threads:read',
+      ['scopes'],
+      'the bot reads the feedback thread it is tagged in.',
+    );
   }
 
   if (contributes.chat) {

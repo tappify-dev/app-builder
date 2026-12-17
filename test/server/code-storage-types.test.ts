@@ -5,6 +5,7 @@ import type {
   CodeStorageOperationMap,
   CodeStorageReadFileResult,
   CodeStorageRepository,
+  CodeStorageWorkflowRun,
   TappifyHandlerOptions,
 } from '../../src/server';
 
@@ -82,6 +83,18 @@ describe('code storage call types', () => {
       username: string;
       token: string;
     }>();
+  });
+
+  it('starts a workflow with a fix id and nothing else', () => {
+    expectTypeOf<
+      CodeStorageOperationMap['startWorkflow']['input']['payload']
+    >().toEqualTypeOf<{ fixId: string }>();
+  });
+
+  it('identifies a run, or answers null for a token that does not verify', () => {
+    expectTypeOf<
+      CodeStorageOperationMap['identifyWorkflowRun']['output']
+    >().toEqualTypeOf<{ run: CodeStorageWorkflowRun | null }>();
   });
 
   it('types handlers from their inputs and answers', () => {

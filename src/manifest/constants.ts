@@ -367,6 +367,10 @@ export const CODE_STORAGE_OPERATIONS = [
   'creation',
   'createRepository',
   'pushCredential',
+  'appendCommit',
+  'startWorkflow',
+  'identifyWorkflowRun',
+  'workflowSetup',
 ] as const;
 /** What a code storage extension can answer, one route per operation. */
 export type CodeStorageOperation = (typeof CODE_STORAGE_OPERATIONS)[number];
@@ -402,6 +406,7 @@ export const CODE_STORAGE_REQUIRED_OPERATIONS: readonly CodeStorageOperation[] =
 /** The operations that change a repository, which need the `code:write` scope. */
 export const CODE_STORAGE_WRITE_OPERATIONS: readonly CodeStorageOperation[] = [
   'createCommit',
+  'appendCommit',
   'createRef',
   'setRef',
   'deleteRef',
@@ -413,6 +418,7 @@ export const CODE_STORAGE_WRITE_OPERATIONS: readonly CodeStorageOperation[] = [
   'upsertCheck',
   'createRepository',
   'pushCredential',
+  'startWorkflow',
 ];
 
 export const CODE_STORAGE_EVENT_KINDS = [
@@ -424,6 +430,10 @@ export const CODE_STORAGE_EVENT_KINDS = [
 ] as const;
 /** The repository events a code storage extension can post to Tappify. */
 export type CodeStorageEventKind = (typeof CODE_STORAGE_EVENT_KINDS)[number];
+
+export const BOT_KINDS = ['code_fix'] as const;
+/** What tagging a bot starts. */
+export type BotKind = (typeof BOT_KINDS)[number];
 
 export const CHAT_DESTINATION_MODES = ['from_oauth', 'picked'] as const;
 /** Where the owner chooses the channel a chat extension posts to. */
@@ -519,6 +529,7 @@ export const KINDS = [
   'crashes',
   'chat',
   'codeStorage',
+  'bot',
 ] as const;
 export type ContributionKind = (typeof KINDS)[number];
 

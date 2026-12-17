@@ -142,8 +142,8 @@ describe('registry mirror', () => {
   });
 
   it('names the code storage operations, events and scopes', () => {
-    expect(CODE_STORAGE_OPERATIONS).toHaveLength(41);
-    expect(new Set(CODE_STORAGE_OPERATIONS).size).toBe(41);
+    expect(CODE_STORAGE_OPERATIONS).toHaveLength(45);
+    expect(new Set(CODE_STORAGE_OPERATIONS).size).toBe(45);
     expect(CODE_STORAGE_REQUIRED_OPERATIONS).toEqual([
       'account',
       'repositoryCount',
@@ -171,6 +171,7 @@ describe('registry mirror', () => {
     ]);
     expect(CODE_STORAGE_WRITE_OPERATIONS).toEqual([
       'createCommit',
+      'appendCommit',
       'createRef',
       'setRef',
       'deleteRef',
@@ -182,6 +183,7 @@ describe('registry mirror', () => {
       'upsertCheck',
       'createRepository',
       'pushCredential',
+      'startWorkflow',
     ]);
     for (const operation of [
       ...CODE_STORAGE_REQUIRED_OPERATIONS,
@@ -363,6 +365,7 @@ describe('registry mirror', () => {
       'crashes',
       'chat',
       'codeStorage',
+      'bot',
     ]);
     expect(CATEGORIES).toEqual([
       'market_data',
