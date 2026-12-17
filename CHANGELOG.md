@@ -1,3 +1,9 @@
+## [2.1.0-beta.28](https://github.com/tappify-dev/extension-sdk/compare/v2.1.0-beta.27...v2.1.0-beta.28) (2026-12-17)
+
+### Features
+
+- **manifest:** bot contribution and workflow run operations ([a4f1fc6](https://github.com/tappify-dev/extension-sdk/commit/a4f1fc65c717fa21fcdc85e0e1290b7cd981c130))
+
 ## [2.1.0-beta.27](https://github.com/tappify-dev/extension-sdk/compare/v2.1.0-beta.26...v2.1.0-beta.27) (2026-12-03)
 
 ### Bug Fixes
