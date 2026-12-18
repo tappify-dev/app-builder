@@ -5838,6 +5838,93 @@
         }
       }
     },
+    "/tappify/code-storage/saveWorkflowSecret": {
+      "post": {
+        "operationId": "codeStorageSaveWorkflowSecret",
+        "tags": ["Code storage"],
+        "summary": "Save workflow secret",
+        "description": "Saves a secret where the repository's workflows read it, replacing any saved under the same name. Keep the value out of logs, errors and storage.",
+        "security": [
+          {
+            "installToken": []
+          }
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/EventId"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "allOf": [
+                  {
+                    "$ref": "#/components/schemas/CallBody"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "input": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "value": {
+                            "type": "string"
+                          },
+                          "installation": {
+                            "$ref": "#/components/schemas/CodeStorageInstallation"
+                          },
+                          "repository": {
+                            "$ref": "#/components/schemas/CodeStorageRepository"
+                          }
+                        },
+                        "required": [
+                          "installation",
+                          "name",
+                          "repository",
+                          "value"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The answer, as JSON.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CodeStorageDone"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "413": {
+            "$ref": "#/components/responses/TooLarge"
+          },
+          "default": {
+            "$ref": "#/components/responses/Failure"
+          }
+        }
+      }
+    },
     "/tappify/code-storage/workflowSetup": {
       "post": {
         "operationId": "codeStorageWorkflowSetup",

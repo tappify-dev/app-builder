@@ -371,6 +371,7 @@ export const CODE_STORAGE_OPERATIONS = [
   'startWorkflow',
   'identifyWorkflowRun',
   'workflowSetup',
+  'saveWorkflowSecret',
 ] as const;
 /** What a code storage extension can answer, one route per operation. */
 export type CodeStorageOperation = (typeof CODE_STORAGE_OPERATIONS)[number];
@@ -419,6 +420,7 @@ export const CODE_STORAGE_WRITE_OPERATIONS: readonly CodeStorageOperation[] = [
   'createRepository',
   'pushCredential',
   'startWorkflow',
+  'saveWorkflowSecret',
 ];
 
 export const CODE_STORAGE_EVENT_KINDS = [

@@ -1477,7 +1477,7 @@ describe('codeStorage', () => {
     ).toEqual([]);
   });
 
-  it.each(['appendCommit', 'startWorkflow'] as const)(
+  it.each(['appendCommit', 'startWorkflow', 'saveWorkflowSecret'] as const)(
     'needs code:write for %s',
     operation => {
       const codeStorage = codeStorageContribution({

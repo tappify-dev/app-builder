@@ -1959,7 +1959,7 @@
             },
             "supports": {
               "minItems": 1,
-              "maxItems": 45,
+              "maxItems": 46,
               "type": "array",
               "items": {
                 "type": "string",
@@ -2008,7 +2008,8 @@
                   "appendCommit",
                   "startWorkflow",
                   "identifyWorkflowRun",
-                  "workflowSetup"
+                  "workflowSetup",
+                  "saveWorkflowSecret"
                 ]
               },
               "description": "What your server answers, one `POST /tappify/code-storage/<operation>` route each. Every read builds need is required; writes, pull requests, checks, code search, archives, repository creation and extra credentials are optional. An operation that changes a repository needs the `code:write` scope."

@@ -464,6 +464,14 @@ export interface CodeStorageOperationMap {
     input: Account<{ token: string; audience: string }>;
     output: { run: CodeStorageWorkflowRun | null };
   };
+  /**
+   * Saves a secret where the repository's workflows read it, replacing any saved
+   * under the same name. Keep the value out of logs, errors and storage.
+   */
+  saveWorkflowSecret: {
+    input: Repository<{ name: string; value: string }>;
+    output: CodeStorageDone;
+  };
   /** The files and secret a customer adds so their workflow can run an agent. */
   workflowSetup: {
     input: Repository<{

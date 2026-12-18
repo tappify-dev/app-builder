@@ -142,8 +142,8 @@ describe('registry mirror', () => {
   });
 
   it('names the code storage operations, events and scopes', () => {
-    expect(CODE_STORAGE_OPERATIONS).toHaveLength(45);
-    expect(new Set(CODE_STORAGE_OPERATIONS).size).toBe(45);
+    expect(CODE_STORAGE_OPERATIONS).toHaveLength(46);
+    expect(new Set(CODE_STORAGE_OPERATIONS).size).toBe(46);
     expect(CODE_STORAGE_REQUIRED_OPERATIONS).toEqual([
       'account',
       'repositoryCount',
@@ -184,6 +184,7 @@ describe('registry mirror', () => {
       'createRepository',
       'pushCredential',
       'startWorkflow',
+      'saveWorkflowSecret',
     ]);
     for (const operation of [
       ...CODE_STORAGE_REQUIRED_OPERATIONS,
