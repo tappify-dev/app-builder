@@ -1,3 +1,9 @@
+## [2.1.0-beta.29](https://github.com/tappify-dev/extension-sdk/compare/v2.1.0-beta.28...v2.1.0-beta.29) (2026-12-18)
+
+### Features
+
+- **code-storage:** saveWorkflowSecret operation ([da03cf7](https://github.com/tappify-dev/extension-sdk/commit/da03cf71eb731d179929ac6bb5528adea9d85a81))
+
 ## [2.1.0-beta.28](https://github.com/tappify-dev/extension-sdk/compare/v2.1.0-beta.27...v2.1.0-beta.28) (2026-12-17)
 
 ### Features
