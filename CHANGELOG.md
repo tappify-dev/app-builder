@@ -1,3 +1,9 @@
+## [2.1.0-beta.30](https://github.com/tappify-dev/extension-sdk/compare/v2.1.0-beta.29...v2.1.0-beta.30) (2026-12-19)
+
+### Features
+
+- **code-storage:** workflow setup no longer takes a check script or runner ([d948df8](https://github.com/tappify-dev/extension-sdk/commit/d948df82c45bf152e0e27950bd28004fcf82cdb1))
+
 ## [2.1.0-beta.29](https://github.com/tappify-dev/extension-sdk/compare/v2.1.0-beta.28...v2.1.0-beta.29) (2026-12-18)
 
 ### Features
