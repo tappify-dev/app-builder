@@ -472,14 +472,12 @@ export interface CodeStorageOperationMap {
     input: Repository<{ name: string; value: string }>;
     output: CodeStorageDone;
   };
-  /** The files and secret a customer adds so their workflow can run an agent. */
+  /** The file and secret a customer adds so their workflow can run an agent. */
   workflowSetup: {
     input: Repository<{
       defaultBranch: string;
       agent: string;
       secretName: string;
-      runner: 'linux' | 'macos';
-      checkScript: string;
     }>;
     output: {
       files: CodeStorageWorkflowFile[];

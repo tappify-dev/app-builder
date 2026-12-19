@@ -5930,7 +5930,7 @@
         "operationId": "codeStorageWorkflowSetup",
         "tags": ["Code storage"],
         "summary": "Workflow setup",
-        "description": "The files and secret a customer adds so their workflow can run an agent.",
+        "description": "The file and secret a customer adds so their workflow can run an agent.",
         "security": [
           {
             "installToken": []
@@ -5965,13 +5965,6 @@
                           "secretName": {
                             "type": "string"
                           },
-                          "runner": {
-                            "type": "string",
-                            "enum": ["linux", "macos"]
-                          },
-                          "checkScript": {
-                            "type": "string"
-                          },
                           "installation": {
                             "$ref": "#/components/schemas/CodeStorageInstallation"
                           },
@@ -5981,11 +5974,9 @@
                         },
                         "required": [
                           "agent",
-                          "checkScript",
                           "defaultBranch",
                           "installation",
                           "repository",
-                          "runner",
                           "secretName"
                         ]
                       }
